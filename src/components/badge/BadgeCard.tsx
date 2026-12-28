@@ -16,12 +16,6 @@ export default function BadgeCard({
     back,
   ]);
 
-  frontTexture.colorSpace = THREE.SRGBColorSpace;
-  backTexture.colorSpace = THREE.SRGBColorSpace;
-
-  frontTexture.anisotropy = 8;
-  backTexture.anisotropy = 8;
-
   return (
     <group>
 
@@ -49,6 +43,8 @@ export default function BadgeCard({
 
         <meshBasicMaterial
           map={frontTexture}
+          map-colorSpace={THREE.SRGBColorSpace}
+          map-anisotropy={8}
           transparent
           alphaTest={0.1}
           toneMapped={false}
@@ -64,6 +60,8 @@ export default function BadgeCard({
 
         <meshBasicMaterial
           map={backTexture}
+          map-colorSpace={THREE.SRGBColorSpace}
+          map-anisotropy={8}
           transparent
           alphaTest={0.1}
           toneMapped={false}

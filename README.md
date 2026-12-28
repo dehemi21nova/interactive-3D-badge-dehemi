@@ -1,75 +1,64 @@
-# React + TypeScript + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# Interactive 3D Badge
 
-Currently, two official plugins are available:
+An interactive web-based 3D identity badge featuring realistic physics, dynamic lanyard movement, and smooth directional animations.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Interactive 3D badge with front and back designs
+- Realistic lanyard physics
+- Natural drag-and-release movement
+- Directional double-click flipping
+- Instant click-to-stabilize functionality
+- Background click-to-reset functionality
+- Smooth 180-degree rotation
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Technologies Used
 
-## Expanding the ESLint configuration
+- React
+- TypeScript
+- Vite
+- Three.js
+- React Three Fiber
+- React Three Drei
+- React Three Rapier
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Interaction Controls
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+| Interaction | Behaviour |
+|---|---|
+| Drag | Natural physical movement |
+| Release | Realistic swinging |
+| Single click | Instant stabilization |
+| Left-side double click | Smooth left flip |
+| Right-side double click | Smooth right flip |
+| Background click | Return to stable position |
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Getting Started
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Install dependencies:
 
-```
+    npm install
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Start the development server:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+    npm run dev
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Live Demo
 
-```
+Coming soon.
+
+## Developer
+
+Dehemi Wijesuriya
+
+## License
+
+Copyright © 2026 Dehemi Wijesuriya.
+All Rights Reserved.
+
+This project is published for portfolio, demonstration,
+and evaluation purposes.
+
+Unauthorized reuse and republication are prohibited.
+See the LICENSE file for details.
