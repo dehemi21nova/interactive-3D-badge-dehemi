@@ -1,0 +1,159 @@
+.badge-front {
+  position: relative;
+  width: 320px;
+  height: 460px;
+  padding: 3px;
+  border-radius: 24px;
+
+  background: linear-gradient(
+    135deg,
+    #38bdf8,
+    #4361ee,
+    #9333ea,
+    #d946ef
+  );
+
+  box-shadow:
+    -8px 0 30px rgba(56, 189, 248, 0.25),
+    8px 0 30px rgba(147, 51, 234, 0.25);
+}
+
+.badge-content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 21px;
+  overflow: hidden;
+
+  background: linear-gradient(
+    145deg,
+    #10182e,
+    #0b0d1a 50%,
+    #15102a
+  );
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 12px;
+}
+
+.badge-slot {
+  width: 65px;
+  height: 12px;
+  border-radius: 20px;
+  background: #05060c;
+  border: 1px solid #555b78;
+  margin-bottom: 25px;
+}
+
+.profile-ring {
+  width: 185px;
+  height: 185px;
+  padding: 4px;
+  border-radius: 50%;
+
+  background: linear-gradient(
+    135deg,
+    #38bdf8,
+    #4361ee,
+    #9333ea,
+    #d946ef
+  );
+
+  box-shadow: 0 0 25px
+    rgba(99, 102, 241, 0.4);
+}
+
+.badge-profile-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.badge-role {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.badge-role p {
+  font-size: 13px;
+  color: #d1d5db;
+  margin: 0;
+}
+
+.badge-role span {
+  width: 24px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #9333ea
+  );
+}
+
+.badge-name {
+  font-size: 23px;
+  font-weight: 700;
+  color: white;
+  margin: 10px 0 20px;
+  text-align: center;
+  letter-spacing: -0.8px;
+}
+
+.badge-socials {
+  display: flex;
+  gap: 12px;
+  z-index: 2;
+}
+
+.badge-socials a,
+.badge-socials button {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  border: 1px solid #30354c;
+  background: #141827;
+  color: white;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.badge-socials a:hover,
+.badge-socials button:not(:disabled):hover {
+  border-color: #38bdf8;
+  box-shadow: 0 0 15px #4361ee80;
+  transform: translateY(-3px);
+}
+
+.badge-socials button:disabled {
+  cursor: default;
+}
+
+.badge-decoration {
+  position: absolute;
+  bottom: -45px;
+  left: -20%;
+  width: 140%;
+  height: 85px;
+  transform: rotate(-8deg);
+
+  background: linear-gradient(
+    90deg,
+    #2563eb,
+    #7c3aed,
+    #c026d3
+  );
+
+  opacity: 0.8;
+}
+ 
