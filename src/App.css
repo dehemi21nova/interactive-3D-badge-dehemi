@@ -1,35 +1,16 @@
 .app-container {
+  width: 100%;
   min-height: 100vh;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
 
   background: radial-gradient(
     ellipse at center,
-    #15152d,
-    #080910 70%
+    #17152e,
+    #080910 75%
   );
-}
-.badge-preview {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 60px;
-}
 
-.preview-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 20px;
-}
-
-.preview-item > h2 {
-  font-size: 16px;
-  font-weight: 500;
-  color: #94a3b8;
-  letter-spacing: 2px;
-  text-transform: uppercase;
+  overflow: hidden;
 }
