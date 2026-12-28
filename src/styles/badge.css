@@ -156,4 +156,119 @@
 
   opacity: 0.8;
 }
- 
+/* =========================
+   BACK BADGE DESIGN
+========================= */
+
+.badge-back {
+  position: relative;
+  width: 320px;
+  height: 460px;
+  padding: 3px;
+  border-radius: 24px;
+
+  background: linear-gradient(
+    135deg,
+    #38bdf8,
+    #4361ee,
+    #9333ea,
+    #d946ef
+  );
+
+  box-shadow:
+    -8px 0 30px rgba(56, 189, 248, 0.25),
+    8px 0 30px rgba(147, 51, 234, 0.25);
+}
+
+.badge-back-content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 21px;
+  overflow: hidden;
+
+  background: linear-gradient(
+    145deg,
+    #10182e,
+    #0b0d1a 50%,
+    #15102a
+  );
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px 12px;
+}
+
+.badge-back-content .badge-slot {
+  flex-shrink: 0;
+  margin-bottom: 15px;
+}
+
+.linkedin-logo {
+  font-size: 36px;
+  color: #38bdf8;
+  line-height: 1;
+  filter: drop-shadow(
+    0 0 12px rgba(56, 189, 248, 0.5)
+  );
+}
+
+.connect-title {
+  font-size: 25px;
+  font-weight: 700;
+  color: white;
+  margin: 10px 0 14px;
+}
+
+.qr-frame {
+  padding: 5px;
+  border-radius: 12px;
+
+  background: linear-gradient(
+    135deg,
+    #38bdf8,
+    #4361ee,
+    #9333ea
+  );
+
+  box-shadow: 0 0 20px
+    rgba(99, 102, 241, 0.35);
+}
+
+.qr-frame img {
+  width: 175px;
+  height: 175px;
+  display: block;
+}
+
+.scan-text {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: #67e8f9;
+  margin: 14px 0 8px;
+}
+
+.back-name {
+  color: white;
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.linkedin-url {
+  color: #94a3b8;
+  font-size: 11px;
+  text-decoration: none;
+  z-index: 2;
+  transition: color 0.3s ease;
+}
+
+.linkedin-url:hover {
+  color: #38bdf8;
+}
+
+.badge-back-content .badge-decoration {
+  bottom: -60px;
+}

@@ -1,22 +1,23 @@
 import BadgeFront from "./components/badge/BadgeFront";
-import LinkedInQR from "./components/badge/LinkedInQR";
+import BadgeBack from "./components/badge/BadgeBack";
 import "./App.css";
 
 function App() {
   return (
-    <main
-      className="app-container"
-      style={{
-        gap: "40px",
-        flexWrap: "wrap",
-      }}
-    >
-      <BadgeFront />
+    <main className="app-container">
 
-      <div>
-        <h2>LinkedIn QR Code</h2>
-        <LinkedInQR />
-      </div>
+      <section className="badge-preview">
+        <div className="preview-item">
+          <h2>Front Side</h2>
+          <BadgeFront />
+        </div>
+
+        <div className="preview-item">
+          <h2>Back Side</h2>
+          <BadgeBack />
+        </div>
+      </section>
+
     </main>
   );
 }
