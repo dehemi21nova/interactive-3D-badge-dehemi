@@ -158,6 +158,7 @@ export default function BadgePhysics({ front, back }: BadgePhysicsProps) {
 
     function onDown(event: PointerEvent) {
       if (event.button !== 0 || !event.isPrimary) return;
+      if (event.target instanceof Element && event.target.closest(".badge-socials")) return;
       press = {
         id: event.pointerId,
         x: event.clientX,

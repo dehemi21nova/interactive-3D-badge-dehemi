@@ -1,6 +1,13 @@
-import { useTexture, RoundedBox } from "@react-three/drei";
+import { useRef } from "react";
+import { useFrame } from "@react-three/fiber";
+import { Html, useTexture, RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
+import BadgeSocials from "./BadgeSocials";
 import BadgeClip from "./BadgeClip";
+
+const socialPosition = new THREE.Vector3(0, -1.35, 0.046);
+const axisX = new THREE.Vector3(1, 0, 0);
+const axisY = new THREE.Vector3(0, 1, 0);
 
 interface BadgeCardProps {
   front: string;
@@ -11,6 +18,24 @@ export default function BadgeCard({
   front,
   back,
 }: BadgeCardProps) {
+  const body = useRef<THREE.Mesh>(null!);
+  const links = useRef<HTMLDivElement>(null);
+  const axes = useRef([new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()]);
+
+  // Project the card axes into CSS pixels. A flat transform keeps mobile
+  // hit testing aligned with the rendered links during swings and zooms.
+  useFrame(({ camera, size }) => {
+    if (!links.current || !body.current) return;
+    const [x, y, origin] = axes.current;
+    const mesh = body.current;
+    mesh.updateWorldMatrix(true, false);
+    origin.copy(socialPosition).applyMatrix4(mesh.matrixWorld).project(camera);
+    x.copy(socialPosition).addScaledVector(axisX, 0.01).applyMatrix4(mesh.matrixWorld).project(camera).sub(origin);
+    y.copy(socialPosition).addScaledVector(axisY, -0.01).applyMatrix4(mesh.matrixWorld).project(camera).sub(origin);
+    const w = size.width / 2;
+    const h = -size.height / 2;
+    links.current.style.transform = `matrix(${x.x*w},${x.y*h},${y.x*w},${y.y*h},0,0)`;
+  });
   const [frontTexture, backTexture] = useTexture([
     front,
     back,
@@ -18,14 +43,12 @@ export default function BadgeCard({
 
   return (
     <group>
-
-
-<BadgeClip />
       {/* Metallic Clip */}
       <BadgeClip />
 
       {/* Physical Badge Body */}
       <RoundedBox
+        ref={body}
         args={[3.2, 4.6, 0.08]}
         radius={0.035}
         smoothness={4}
@@ -50,6 +73,13 @@ export default function BadgeCard({
           toneMapped={false}
         />
       </mesh>
+
+      {/* Match the 320px texture to the 3.2-unit card and hide links on flips. */}
+      <Html center position={socialPosition} occlude={[body]} eps={0}>
+        <div ref={links} style={{ pointerEvents: "none" }}>
+          <BadgeSocials />
+        </div>
+      </Html>
 
       {/* Back */}
       <mesh
