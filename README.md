@@ -122,7 +122,7 @@ interactive-3D-badge-dehemi/
 
 ## Installation
 
-Requirements: Node.js 24 (recommended for this project's CI configuration), npm, Git and a WebGL-capable browser.
+Requirements: Node.js 24 (recommended; matches the proposed CI workflow), npm, Git and a WebGL-capable browser.
 
 ```bash
 git clone https://github.com/dehemi21nova/interactive-3D-badge-dehemi.git
@@ -153,7 +153,7 @@ npm run build
 npm run preview
 ```
 
-The build script invokes TypeScript and Vite. For production output, see the generated `dist/` directory after a successful build. Review the current GitHub Actions checks for CI results.
+The build script invokes TypeScript and Vite. For production output, see the generated `dist/` directory after a successful build. Review the [proposed CI workflow](https://github.com/dehemi21nova/interactive-3D-badge-dehemi/pull/3) and its results; it has not been merged into the default branch at the time of this documentation review.
 
 ### Manual interaction checklist
 
