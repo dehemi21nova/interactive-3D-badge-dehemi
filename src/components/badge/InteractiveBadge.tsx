@@ -54,7 +54,14 @@ export default function InteractiveBadge() {
       const front = frontRef.current;
       const back = backRef.current;
 
-      if (!front || !back || generating) return;
+      if (!front || !back || generating || cancelled) return;
+
+      // Surface QR failures instead of remaining in the loading state.
+      const qrError = back.querySelector("[data-qr-error]");
+      if (qrError) {
+        setError(qrError.textContent || "Unable to generate QR code.");
+        return;
+      }
 
       // Wait until the QR code is available
       if (!back.querySelector("img")) return;

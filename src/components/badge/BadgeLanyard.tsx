@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useRef } from "react";
 import type { RefObject } from "react";
 import { useFrame } from "@react-three/fiber";
 import type { RapierRigidBody } from "@react-three/rapier";
@@ -16,12 +16,20 @@ interface BadgeLanyardProps {
 const SEGMENTS = 64;
 const WIDTH = 0.38;
 
+function samePosition(
+  point: THREE.Vector3,
+  position: { x: number; y: number; z: number }
+) {
+  return point.x === position.x && point.y === position.y && point.z === position.z;
+}
+
 export default function BadgeLanyard({
   anchor,
   j1,
   j2,
   j3,
 }: BadgeLanyardProps) {
+  const geometryInitialized = useRef(false);
 
   // Premium lanyard texture
   const lanyardTexture = useMemo(
@@ -113,6 +121,19 @@ export default function BadgeLanyard({
     const b = j1.current.translation();
     const c = j2.current.translation();
     const d = j3.current.translation();
+
+    // Stable joint positions do not require rebuilding the ribbon.
+    if (
+      geometryInitialized.current &&
+      samePosition(curve.points[0], a) &&
+      samePosition(curve.points[1], b) &&
+      samePosition(curve.points[2], c) &&
+      samePosition(curve.points[3], d)
+    ) {
+      return;
+    }
+
+    geometryInitialized.current = true;
 
     curve.points[0].set(a.x, a.y, a.z);
     curve.points[1].set(b.x, b.y, b.z);

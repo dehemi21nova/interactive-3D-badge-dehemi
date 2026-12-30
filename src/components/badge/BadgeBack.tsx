@@ -1,7 +1,6 @@
 import { FaLinkedin } from "react-icons/fa";
 import { badgeConfig } from "../../config/badgeConfig";
 import LinkedInQR from "./LinkedInQR";
-import "../../styles/badge.css";
 
 export default function BadgeBack() {
   return (
@@ -38,7 +37,6 @@ export default function BadgeBack() {
         >
           linkedin.com/in/dehemiwijesuriya
         </a>
-
       </div>
     </div>
   );
