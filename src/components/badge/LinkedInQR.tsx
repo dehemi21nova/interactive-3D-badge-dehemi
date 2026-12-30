@@ -11,7 +11,7 @@ export default function LinkedInQR() {
   }
 
   if (error) {
-    return <p>{error}</p>;
+    return <p data-qr-error="true">{error}</p>;
   }
 
   return (

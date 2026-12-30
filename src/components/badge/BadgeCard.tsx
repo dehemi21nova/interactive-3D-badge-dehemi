@@ -20,6 +20,7 @@ export default function BadgeCard({
 }: BadgeCardProps) {
   const body = useRef<THREE.Mesh>(null!);
   const links = useRef<HTMLDivElement>(null);
+  const lastTransform = useRef<{ element: HTMLDivElement; value: string } | null>(null);
   const axes = useRef([new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()]);
 
   // Project the card axes into CSS pixels. A flat transform keeps mobile
@@ -34,7 +35,15 @@ export default function BadgeCard({
     y.copy(socialPosition).addScaledVector(axisY, -0.01).applyMatrix4(mesh.matrixWorld).project(camera).sub(origin);
     const w = size.width / 2;
     const h = -size.height / 2;
-    links.current.style.transform = `matrix(${x.x*w},${x.y*h},${y.x*w},${y.y*h},0,0)`;
+    const element = links.current;
+    const transform = `matrix(${x.x * w},${x.y * h},${y.x * w},${y.y * h},0,0)`;
+    if (
+      lastTransform.current?.element !== element ||
+      lastTransform.current.value !== transform
+    ) {
+      element.style.transform = transform;
+      lastTransform.current = { element, value: transform };
+    }
   });
   const [frontTexture, backTexture] = useTexture([
     front,
