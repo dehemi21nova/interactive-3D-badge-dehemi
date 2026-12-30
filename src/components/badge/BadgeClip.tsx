@@ -38,17 +38,19 @@ export default function BadgeClip() {
       </mesh>
 
       {/* Fabric connector */}
-      <RoundedBox
-        args={[0.38, 0.24, 0.1]}
-        radius={0.025}
-        position={[0, 0.72, 0]}
-      >
-        <meshStandardMaterial
-          color="#202c46"
-          metalness={0}
-          roughness={0.9}
-        />
-      </RoundedBox>
+      {/* Premium silver connector */}
+
+<RoundedBox
+  args={[0.42, 0.24, 0.1]}
+  radius={0.025}
+  position={[0, 0.72, 0]}
+>
+  <meshStandardMaterial
+    color="#d5d9e0"
+    metalness={0.98}
+    roughness={0.25}
+  />
+</RoundedBox>
 
     </group>
   );

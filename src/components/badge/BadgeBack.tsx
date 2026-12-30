@@ -39,8 +39,6 @@ export default function BadgeBack() {
           linkedin.com/in/dehemiwijesuriya
         </a>
 
-        <div className="badge-decoration" />
-
       </div>
     </div>
   );

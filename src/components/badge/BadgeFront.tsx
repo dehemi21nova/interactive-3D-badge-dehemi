@@ -26,8 +26,6 @@ export default function BadgeFront() {
           {badgeConfig.name}
         </h1>
 
-        <div className="badge-decoration" />
-
       </div>
     </div>
   );

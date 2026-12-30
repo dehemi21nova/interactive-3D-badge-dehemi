@@ -4,6 +4,8 @@ import { useFrame } from "@react-three/fiber";
 import type { RapierRigidBody } from "@react-three/rapier";
 import * as THREE from "three";
 
+import { createLanyardTexture } from "../../utils/createLanyardTexture";
+
 interface BadgeLanyardProps {
   anchor: RefObject<RapierRigidBody>;
   j1: RefObject<RapierRigidBody>;
@@ -12,7 +14,7 @@ interface BadgeLanyardProps {
 }
 
 const SEGMENTS = 64;
-const WIDTH = 0.32;
+const WIDTH = 0.38;
 
 export default function BadgeLanyard({
   anchor,
@@ -20,6 +22,13 @@ export default function BadgeLanyard({
   j2,
   j3,
 }: BadgeLanyardProps) {
+
+  // Premium lanyard texture
+  const lanyardTexture = useMemo(
+    () => createLanyardTexture(),
+    []
+  );
+
   const { geometry, curve, point, tangent, side, normal } =
     useMemo(() => {
       const geometry = new THREE.BufferGeometry();
@@ -52,6 +61,26 @@ export default function BadgeLanyard({
 
       geometry.setAttribute("position", attribute);
       geometry.setIndex(indices);
+
+      // Texture UV coordinates
+      const uvs = new Float32Array(
+        (SEGMENTS + 1) * 2 * 2
+      );
+
+      for (let i = 0; i <= SEGMENTS; i++) {
+        const t = i / SEGMENTS;
+
+        uvs[i * 4] = 1;
+        uvs[i * 4 + 1] = 1 - t;
+
+        uvs[i * 4 + 2] = 0;
+        uvs[i * 4 + 3] = 1 - t;
+      }
+
+      geometry.setAttribute(
+        "uv",
+        new THREE.BufferAttribute(uvs, 2)
+      );
 
       const curve = new THREE.CatmullRomCurve3([
         new THREE.Vector3(0, 5.6, 0),
@@ -134,9 +163,10 @@ export default function BadgeLanyard({
       frustumCulled={false}
     >
       <meshStandardMaterial
-        color="#312e81"
-        roughness={0.85}
-        metalness={0}
+        map={lanyardTexture}
+        color="#ffffff"
+        roughness={0.48}
+        metalness={0.08}
         side={THREE.DoubleSide}
       />
     </mesh>
