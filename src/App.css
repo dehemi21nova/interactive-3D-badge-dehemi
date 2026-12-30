@@ -7,9 +7,10 @@
   justify-content: center;
 
   background: radial-gradient(
-    ellipse at center,
-    #17152e,
-    #080910 75%
+    ellipse at 50% 48%,
+    #0a0825 0%,
+    #030316 55%,
+    #02020d 100%
   );
 
   overflow: hidden;
