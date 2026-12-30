@@ -1,72 +1,74 @@
-/* ========================================
-   FRONT BADGE DESIGN
-======================================== */
+/* Shared badge surfaces */
 
-.badge-front {
+.badge-front,
+.badge-back {
   position: relative;
   width: 320px;
   height: 460px;
-  padding: 3px;
+  padding: 2px;
   border-radius: 24px;
-
   background: linear-gradient(
     135deg,
-    #38bdf8,
-    #4361ee,
-    #9333ea,
-    #d946ef
+    #38bdf8 0%,
+    #4361ee 38%,
+    #7c3aed 65%,
+    #c026d3 100%
   );
-
-  box-shadow:
-    -8px 0 30px rgba(56, 189, 248, 0.25),
-    8px 0 30px rgba(147, 51, 234, 0.25);
+  box-shadow: -4px 0 20px rgba(56, 189, 248, 0.12),
+    4px 0 20px rgba(147, 51, 234, 0.15);
 }
 
-.badge-content {
+.badge-content,
+.badge-back-content {
   position: relative;
   width: 100%;
   height: 100%;
-  border-radius: 21px;
+  border-radius: 22px;
   overflow: hidden;
-
   background: linear-gradient(
-    145deg,
-    #10182e,
-    #0b0d1a 50%,
-    #15102a
+    155deg,
+    #090c20,
+    #050617 55%,
+    #030410 100%
   );
-
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 24px 12px;
 }
+
+.badge-content {
+  padding: 25px 12px;
+}
+
+.badge-back-content {
+  padding: 22px 12px;
+}
+
+/* Badge layout */
 
 .badge-slot {
   width: 65px;
   height: 12px;
   border-radius: 20px;
-  background: #05060c;
-  border: 1px solid #555b78;
+  background: #02030b;
+  border: 1px solid #62677b;
   margin-bottom: 25px;
 }
+
+/* Front side */
 
 .profile-ring {
   width: 185px;
   height: 185px;
   padding: 4px;
   border-radius: 50%;
-
   background: linear-gradient(
     135deg,
     #38bdf8,
     #4361ee,
-    #9333ea,
-    #d946ef
+    #9333ea
   );
-
-  box-shadow:
-    0 0 25px rgba(99, 102, 241, 0.4);
+  box-shadow: 0 0 22px rgba(79, 70, 229, 0.35);
 }
 
 .badge-profile-image {
@@ -82,37 +84,35 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 10px;
   margin-top: 22px;
 }
 
 .badge-role p {
   font-size: 13px;
-  color: #d1d5db;
+  color: #e2e8f0;
   margin: 0;
 }
 
 .badge-role span {
-  width: 24px;
+  width: 20px;
   height: 1px;
-
-  background: linear-gradient(
-    90deg,
-    transparent,
-    #9333ea
-  );
+  background: #7c3aed;
 }
 
 .badge-name {
   font-size: 23px;
   font-weight: 700;
-  color: white;
+  color: #f8fafc;
   margin: 10px 0 20px;
   text-align: center;
-  letter-spacing: -0.8px;
+  letter-spacing: -0.5px;
+  border: none;
+  text-decoration: none;
 }
 
-/* Keep the anchors stationary while their artwork moves. */
+/* Interactive social links */
+
 .badge-socials {
   display: flex;
   gap: 2px;
@@ -122,7 +122,6 @@
 
 .badge-socials a {
   --glow: 56 165 255;
-  --accent: #4361ee;
   position: relative;
   display: grid;
   place-items: center;
@@ -139,7 +138,6 @@
 
 .badge-socials a[href^="mailto:"] {
   --glow: 192 132 252;
-  --accent: #9333ea;
 }
 
 .badge-socials span {
@@ -150,9 +148,11 @@
   pointer-events: none;
   border-radius: 12px;
   border: 1px solid #30354c;
-  background:
-    linear-gradient(#141827, #141827) padding-box,
-    linear-gradient(135deg, #8ceaff, rgb(var(--glow)), var(--accent)) border-box;
+  background: linear-gradient(
+    145deg,
+    #111527,
+    #080a18
+  );
   transition: transform 300ms ease, border-color 300ms ease,
     box-shadow 300ms ease, filter 300ms ease;
 }
@@ -223,68 +223,7 @@
   }
 }
 
-.badge-decoration {
-  position: absolute;
-  bottom: -45px;
-  left: -20%;
-  width: 140%;
-  height: 85px;
-  transform: rotate(-8deg);
-
-  background: linear-gradient(
-    90deg,
-    #2563eb,
-    #7c3aed,
-    #c026d3
-  );
-
-  opacity: 0.8;
-}
-
-
-/* ========================================
-   BACK BADGE DESIGN
-======================================== */
-
-.badge-back {
-  position: relative;
-  width: 320px;
-  height: 460px;
-  padding: 3px;
-  border-radius: 24px;
-
-  background: linear-gradient(
-    135deg,
-    #38bdf8,
-    #4361ee,
-    #9333ea,
-    #d946ef
-  );
-
-  box-shadow:
-    -8px 0 30px rgba(56, 189, 248, 0.25),
-    8px 0 30px rgba(147, 51, 234, 0.25);
-}
-
-.badge-back-content {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  border-radius: 21px;
-  overflow: hidden;
-
-  background: linear-gradient(
-    145deg,
-    #10182e,
-    #0b0d1a 50%,
-    #15102a
-  );
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 18px 12px;
-}
+/* Back side */
 
 .badge-back-content .badge-slot {
   flex-shrink: 0;
@@ -292,287 +231,9 @@
 }
 
 .linkedin-logo {
-  font-size: 36px;
-  color: #38bdf8;
-  line-height: 1;
-
-  filter: drop-shadow(
-    0 0 12px rgba(56, 189, 248, 0.5)
-  );
-}
-
-.connect-title {
-  font-size: 25px;
-  font-weight: 700;
-  color: white;
-  margin: 10px 0 14px;
-}
-
-.qr-frame {
-  padding: 5px;
-  border-radius: 12px;
-
-  background: linear-gradient(
-    135deg,
-    #38bdf8,
-    #4361ee,
-    #9333ea
-  );
-
-  box-shadow:
-    0 0 20px rgba(99, 102, 241, 0.35);
-}
-
-.qr-frame img {
-  width: 175px;
-  height: 175px;
-  display: block;
-}
-
-.scan-text {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 2px;
-  color: #67e8f9;
-  margin: 14px 0 8px;
-}
-
-.back-name {
-  color: white;
-  font-size: 18px;
-  font-weight: 600;
-  margin: 0 0 8px;
-}
-
-.linkedin-url {
-  color: #94a3b8;
-  font-size: 11px;
-  text-decoration: none;
-  z-index: 2;
-  transition: color 0.3s ease;
-}
-
-.linkedin-url:hover {
-  color: #38bdf8;
-}
-
-.badge-back-content .badge-decoration {
-  bottom: -60px;
-}
-
-
-/* ========================================
-   INTERACTIVE 3D BADGE CONTAINER
-======================================== */
-
-.interactive-badge-container {
-  position: relative;
-
-  width: 100%;
-  max-width: 900px;
-
-  /* Leave room around the hanging card and fit narrow screens. */
-  height: min(900px, 92vh, 230vw);
-  height: min(900px, 92dvh, 230vw);
-
-  overflow: hidden;
-
-  touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.interactive-badge-container canvas {
-  display: block;
-
-  touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
-
-  cursor: grab;
-}
-
-.interactive-badge-container canvas:active {
-  cursor: grabbing;
-}
-
-
-/* ========================================
-   DYNAMIC TEXTURE SOURCE
-======================================== */
-
-.badge-texture-source {
-  position: fixed;
-  top: 0;
-  left: -10000px;
-
-  width: 320px;
-
-  pointer-events: none;
-  user-select: none;
-}
-
-.badge-texture-source > div {
-  width: 320px;
-  height: 460px;
-}
-
-.badge-texture-source * {
-  pointer-events: none;
-}
-
-
-/* ========================================
-   LOADING STATE
-======================================== */
-
-.badge-loading {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-
-  transform: translate(-50%, -50%);
-
-  color: white;
-  text-align: center;
-  font-size: 14px;
-}
-
-
-/* ========================================
-   RESPONSIVE DESIGN - MOBILE PHONES
-======================================== */
-
-@media (max-width: 480px) {
-  .badge-loading {
-    width: 90%;
-    font-size: 13px;
-  }
-}
-
-
-/* ========================================
-   TOUCH SCREEN DEVICES
-======================================== */
-
-@media (hover: none) and (pointer: coarse) {
-  .interactive-badge-container canvas,
-  .interactive-badge-container canvas:active {
-    cursor: default;
-  }
-}
-
-/* PREMIUM BADGE REDESIGN */
-
-.badge-front,
-.badge-back {
-  padding: 2px;
-  border-radius: 24px;
-
-  background: linear-gradient(
-    135deg,
-    #38bdf8 0%,
-    #4361ee 38%,
-    #7c3aed 65%,
-    #c026d3 100%
-  );
-
-  box-shadow:
-    -4px 0 20px rgba(56, 189, 248, 0.12),
-    4px 0 20px rgba(147, 51, 234, 0.15);
-}
-
-.badge-content,
-.badge-back-content {
-  border-radius: 22px;
-
-  background: linear-gradient(
-    155deg,
-    #090c20,
-    #050617 55%,
-    #030410 100%
-  );
-}
-
-/* FRONT SIDE */
-
-.badge-content {
-  padding: 25px 12px;
-}
-
-.badge-slot {
-  background: #02030b;
-  border: 1px solid #62677b;
-}
-
-.profile-ring {
-  width: 185px;
-  height: 185px;
-  padding: 4px;
-
-  background: linear-gradient(
-    135deg,
-    #38bdf8,
-    #4361ee,
-    #9333ea
-  );
-
-  box-shadow:
-    0 0 22px rgba(79, 70, 229, 0.35);
-}
-
-.badge-role {
-  margin-top: 22px;
-  gap: 10px;
-}
-
-.badge-role p {
-  color: #e2e8f0;
-  font-size: 13px;
-}
-
-.badge-role span {
-  width: 20px;
-  height: 1px;
-  background: #7c3aed;
-}
-
-.badge-name {
-  font-size: 23px;
-  font-weight: 700;
-  letter-spacing: -0.5px;
-
-  color: #f8fafc;
-  margin: 10px 0 20px;
-
-  border: none;
-  text-decoration: none;
-}
-
-/* SOCIAL BUTTONS */
-
-.badge-socials span {
-  border: 1px solid #30354c;
-
-  background: linear-gradient(
-    145deg,
-    #111527,
-    #080a18
-  );
-
-  border-radius: 12px;
-}
-
-/* BACK SIDE */
-
-.badge-back-content {
-  padding: 22px 12px;
-}
-
-.linkedin-logo {
   font-size: 34px;
   color: #38bdf8;
+  line-height: 1;
   filter: drop-shadow(
     0 0 8px rgba(56, 189, 248, 0.35)
   );
@@ -588,25 +249,24 @@
 .qr-frame {
   padding: 4px;
   border-radius: 13px;
-
   background: linear-gradient(
     135deg,
     #38bdf8,
     #4361ee,
     #9333ea
   );
-
-  box-shadow:
-    0 0 18px rgba(79, 70, 229, 0.25);
+  box-shadow: 0 0 18px rgba(79, 70, 229, 0.25);
 }
 
 .qr-frame img {
   width: 175px;
   height: 175px;
+  display: block;
 }
 
 .scan-text {
   font-size: 12px;
+  font-weight: 600;
   letter-spacing: 2px;
   color: #67e8f9;
   margin: 15px 0 10px;
@@ -616,16 +276,96 @@
   color: #f8fafc;
   font-size: 20px;
   font-weight: 700;
+  margin: 0 0 8px;
   margin-bottom: 10px;
 }
 
 .linkedin-url {
-  font-size: 13px;
   color: #94a3b8;
+  font-size: 13px;
+  text-decoration: none;
+  z-index: 2;
+  transition: color 0.3s ease;
 }
 
-/* REMOVE OLD DECORATION */
+.linkedin-url:hover {
+  color: #38bdf8;
+}
 
-.badge-decoration {
-  display: none;
+/* 3D canvas container */
+
+.interactive-badge-container {
+  position: relative;
+
+  width: 100%;
+  max-width: 900px;
+
+  
+  height: min(900px, 92vh, 230vw);
+  height: min(900px, 92dvh, 230vw);
+
+  overflow: hidden;
+
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.interactive-badge-container canvas {
+  display: block;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+
+.interactive-badge-container canvas:active {
+  cursor: grabbing;
+}
+
+/* Off-screen texture sources */
+
+.badge-texture-source {
+  position: fixed;
+  top: 0;
+  left: -10000px;
+  width: 320px;
+  pointer-events: none;
+  user-select: none;
+}
+
+.badge-texture-source > div {
+  width: 320px;
+  height: 460px;
+}
+
+.badge-texture-source * {
+  pointer-events: none;
+}
+
+/* Loading and responsive states */
+
+.badge-loading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  text-align: center;
+  font-size: 14px;
+}
+
+@media (max-width: 480px) {
+  .badge-loading {
+    width: 90%;
+    font-size: 13px;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .interactive-badge-container canvas,
+  .interactive-badge-container canvas:active {
+    cursor: default;
+  }
 }

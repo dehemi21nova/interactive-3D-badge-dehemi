@@ -1,5 +1,4 @@
 import { badgeConfig } from "../../config/badgeConfig";
-import "../../styles/badge.css";
 
 export default function BadgeFront() {
   return (
@@ -25,7 +24,6 @@ export default function BadgeFront() {
         <h1 className="badge-name">
           {badgeConfig.name}
         </h1>
-
       </div>
     </div>
   );
