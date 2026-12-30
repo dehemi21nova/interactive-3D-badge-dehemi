@@ -4,7 +4,7 @@
 
 An interactive, web-based 3D portfolio badge featuring a custom branded lanyard, two-sided identity card, realistic physics, and a LinkedIn QR code. Built with React, TypeScript, Three.js, and Rapier.
 
-[GitHub profile](https://github.com/dehemi21nova) · [LinkedIn](https://www.linkedin.com/in/dehemiwijesuriya)
+**[Launch live demo ↗](https://dehemi-badge.onrender.com/)** · [GitHub profile](https://github.com/dehemi21nova) · [LinkedIn](https://www.linkedin.com/in/dehemiwijesuriya)
 
 ## Preview
 
@@ -152,7 +152,9 @@ These checks are not a comprehensive device-compatibility or performance benchma
 
 ## Live demo
 
-A hosted demo URL is not currently documented. Use the local development or production preview instructions above.
+**[Open the interactive 3D badge](https://dehemi-badge.onrender.com/)**
+
+Hosted on Render. Open the demo in a WebGL-capable browser to explore both badge faces and the interactive lanyard.
 
 ## Developer
 
