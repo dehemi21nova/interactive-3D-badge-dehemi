@@ -12,6 +12,7 @@ import {
 import type { RapierRigidBody } from "@react-three/rapier";
 import * as THREE from "three";
 
+import GhostHand from "./GhostHand";
 import BadgeCard from "./BadgeCard";
 import BadgeLanyard from "./BadgeLanyard";
 
@@ -228,6 +229,19 @@ export default function BadgePhysics({ front, back }: BadgePhysicsProps) {
     target.setPointerCapture(event.pointerId);
   }
 
+  function beginDrag(body: RapierRigidBody) {
+    for (const segment of [j1.current, j2.current, j3.current]) {
+      setDynamic(segment);
+    }
+    setKinematic(body);
+    zeroMomentum(body);
+
+    const p = body.translation();
+    previousPosition.current.set(p.x, p.y, p.z);
+    releaseVelocity.current.set(0, 0, 0);
+    mode.current = "dragging";
+  }
+
   function handlePointerMove(event: ThreeEvent<PointerEvent>) {
     const body = badge.current;
     if (!body || activePointer.current !== event.pointerId) return;
@@ -243,16 +257,7 @@ export default function BadgePhysics({ front, back }: BadgePhysicsProps) {
 
       // Only real movement enters drag mode. No false drag on a click.
       lastClick.current = null;
-      for (const segment of [j1.current, j2.current, j3.current]) {
-        setDynamic(segment);
-      }
-      setKinematic(body);
-      zeroMomentum(body);
-
-      const p = body.translation();
-      previousPosition.current.set(p.x, p.y, p.z);
-      releaseVelocity.current.set(0, 0, 0);
-      mode.current = "dragging";
+      beginDrag(body);
     }
 
     if (event.ray.intersectPlane(dragPlane.current, intersection.current)) {
@@ -426,6 +431,18 @@ export default function BadgePhysics({ front, back }: BadgePhysicsProps) {
         </group>
       </RigidBody>
 
+      <GhostHand
+        badge={badge}
+        beginDrag={beginDrag}
+        target={dragTarget}
+        release={finishDrag}
+        settle={stabilize}
+        flip={startFlip}
+        interrupt={() => {
+          if (mode.current === "dragging") finishDrag();
+          else if (mode.current === "flipping") stabilize();
+        }}
+      />
       <BadgeLanyard anchor={anchor} j1={j1} j2={j2} j3={j3} />
     </>
   );
